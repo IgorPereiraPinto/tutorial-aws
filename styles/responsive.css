@@ -1,0 +1,127 @@
+/*
+  Regras responsivas mobile-first.
+  Breakpoints de referência (replicam os documentados em tokens.css,
+  já que media queries não leem variáveis CSS):
+  - até 639px: celular (estilo base, sem media query — referência: 390px)
+  - 640px a 1023px: tablet (largura de referência para teste: 768px)
+  - 1024px a 1439px: notebook (largura de referência para teste: 1280px,
+    validado também na prioridade obrigatória de 1366px)
+  - 1440px ou mais: desktop amplo (largura de referência para teste: 1600px)
+
+  Abaixo de 1024px o painel de navegação (#sidebar) funciona como drawer
+  off-canvas, controlado por .is-open. A partir de 1024px a icon rail
+  fica permanente e o mesmo #sidebar passa a ser um painel flutuante,
+  controlado por .is-panel-open — os dois estados nunca coexistem,
+  porque o JavaScript decide qual classe usar de acordo com a largura.
+*/
+
+/* Tablet: 640px+ */
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .learning-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .information-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .information-strip__item {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .information-strip__item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .information-strip__item:nth-child(n+3) {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .search-preview {
+    width: 210px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .search-preview__text,
+  .search-preview__status {
+    display: block;
+  }
+
+  .hero-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Notebook / desktop: 1024px+ — icon rail permanente + painel flutuante */
+@media (min-width: 1024px) {
+  .app-body {
+    position: relative;
+  }
+
+  /* Padding lateral de referência (1366x768) para respirar ao lado da
+     icon rail — abaixo de 1024px o valor menor de layout.css basta. */
+  .content-container {
+    padding: 0 var(--space-8);
+  }
+
+  .icon-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    width: var(--icon-rail-width);
+    flex-shrink: 0;
+    background-color: var(--color-sidebar);
+    border-right: 1px solid var(--color-sidebar-border);
+    overflow: visible;
+    z-index: var(--z-icon-rail);
+  }
+
+  .sidebar {
+    inset: var(--header-height) auto 0 var(--icon-rail-width);
+    transform: translateX(-110%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-panel-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: none !important;
+  }
+
+  body.drawer-open {
+    overflow: visible;
+  }
+
+  .hero__inner {
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-10) var(--space-8);
+  }
+
+  .hero__title {
+    max-width: 800px;
+  }
+
+  .hero-nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Desktop amplo: 1440px+ */
+@media (min-width: 1440px) {
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

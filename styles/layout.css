@@ -1,0 +1,100 @@
+/*
+  Estrutura do shell.
+  Desktop (>=1024px): icon rail permanente + painel de navegação
+  flutuante (position:fixed, não participa do fluxo, não empurra
+  o conteúdo). Mobile/tablet (<1024px): o mesmo painel funciona como
+  drawer off-canvas. Regras específicas de cada modo ficam em
+  responsive.css; aqui só a base mobile-first e o que é comum aos dois.
+*/
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-height);
+  padding: 0 var(--space-4);
+  background-color: var(--color-sidebar);
+  border-bottom: 1px solid var(--color-sidebar-border);
+  color: var(--color-text-inverse);
+}
+
+.app-header__start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Icon rail: oculta por padrão (mobile/tablet); reaparece no desktop. */
+.icon-rail {
+  display: none;
+}
+
+/* Painel de navegação: fora da tela por padrão, vira drawer via .is-open
+   (mobile/tablet) ou painel flutuante via .is-panel-open (desktop). Em
+   ambos os casos é position:fixed — nunca participa do fluxo do layout,
+   então nunca desloca .main-content. */
+.sidebar {
+  position: fixed;
+  inset: var(--header-height) auto 0 0;
+  width: min(var(--nav-panel-width), 84vw);
+  transform: translateX(-100%);
+  transition: transform var(--transition-duration-base) var(--transition-easing);
+  background-color: var(--color-sidebar);
+  border-right: 1px solid var(--color-sidebar-border);
+  z-index: var(--z-sidebar);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  background-color: var(--color-backdrop);
+  z-index: var(--z-overlay);
+  display: none;
+}
+
+.sidebar-overlay.is-visible {
+  display: block;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* Seção genérica de página (usada nas páginas internas, sem hero). */
+.page-section {
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+/* Bloqueia o scroll do body enquanto o drawer móvel está aberto. */
+body.drawer-open {
+  overflow: hidden;
+}
